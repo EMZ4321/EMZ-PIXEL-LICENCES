@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMZ License &amp; Rental Admin Panel</title>
+  <style type="text/css">
+  /*<![CDATA[*/
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Segoe UI, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f2537 0%, #070b12 65%);
+      color: #e6edf3;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #0d1522;
+      border: 1px solid #1e2d44;
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .login-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.6px;
+      margin: 0 0 6px 0;
+    }
+    .login-sub {
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 22px 0;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid #283852;
+      background: #141f31;
+      color: #f1f5f9;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #38bdf8; }
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: #0ea5e9;
+    }
+    .btn-block { width: 100%; padding: 12px; font-size: 15px; }
+    .btn-green { background: #16a34a; }
+    .btn-blue { background: #2563eb; }
+    .btn-slate { background: #334155; }
+    .btn-amber { background: #d97706; }
+    .btn-red { background: #dc2626; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 7px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: #0d1522;
+      border-bottom: 1px solid #1e2d44;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { font-size: 17px; font-weight: 800; color: #38bdf8; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 16px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: #0d1522;
+      border: 1px solid #1e2d44;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+    .stat-val { font-size: 26px; font-weight: 800; }
+    .c-blue { color: #38bdf8; }
+    .c-green { color: #22c55e; }
+    .c-amber { color: #f59e0b; }
+    .c-red { color: #ef4444; }
+    .card {
+      background: #0d1522;
+      border: 1px solid #1e2d44;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px 0; font-size: 16px; color: #f8fafc; }
+    .create-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .create-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) { .create-grid { grid-template-columns: 1fr; } }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .toolbar input { flex: 1; min-width: 200px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13px; }
+    th, td { padding: 11px 8px; border-bottom: 1px solid #1e2d44; text-align: left; vertical-align: middle; }
+    th { color: #94a3b8; font-size: 12px; text-transform: uppercase; background: #111c2d; }
+    .mono { font-family: Consolas, monospace; font-size: 12px; color: #cbd5e1; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .b-active { background: #052e16; color: #4ade80; }
+    .b-pending { background: #422006; color: #facc15; }
+    .b-blocked, .b-expired { background: #450a0a; color: #f87171; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #0d1522;
+      border: 1px solid #2b3f5e;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .modal h3 { margin: 0 0 14px 0; font-size: 17px; color: #38bdf8; }
+    .receipt-box {
+      background: #0a101a;
+      border: 1px solid #1e2d44;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+  /*]]>*/
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <h1 class="login-title">EMZ LICENSE PANEL</h1>
+      <p class="login-sub">HWID Receiver, Account Control &amp; 6-Digit OTP Server</p>
+      <div class="field">
+        <label for="loginUser">Admin Username</label>
+        <input type="text" id="loginUser" placeholder="Enter Username" />
+      </div>
+      <div class="field">
+        <label for="loginPass">Admin Password</label>
+        <input type="password" id="loginPass" placeholder="Enter Password" />
+      </div>
+      <button type="button" class="btn-block" onclick="handleLogin()">Sign In</button>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <div class="topbar">
+      <div class="brand">EMZ LICENSE &amp; RENT PANEL</div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn-slate btn-sm" onclick="renderAll()">Refresh</button>
+        <button type="button" class="btn-red btn-sm" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats">
+        <div class="stat-card"><div class="stat-label">Total Licenses</div><div id="statTotal" class="stat-val c-blue">0</div></div>
+        <div class="stat-card"><div class="stat-label">Active Sessions</div><div id="statActive" class="stat-val c-green">0</div></div>
+        <div class="stat-card"><div class="stat-label">Pending Approval</div><div id="statPending" class="stat-val c-amber">0</div></div>
+        <div class="stat-card"><div class="stat-label">Expired / Blocked</div><div id="statBlocked" class="stat-val c-red">0</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Create Login License</h2>
+        <div class="create-grid">
+          <input type="text" id="newEmail" placeholder="Client email or login ID" />
+          <input type="password" id="newPass" placeholder="Client password (min 4 chars)" />
+        </div>
+        <div style="margin-top:10px;">
+          <select id="newType">
+            <option value="customer">Customer account (2-hour PC-change lock)</option>
+            <option value="technician">Technician account (switch PCs anytime; one active PC)</option>
+          </select>
+        </div>
+        <div class="create-row">
+          <select id="newPlan">
+            <option value="3h">3-Hour Rent (OTP)</option>
+            <option value="1d">1 Day</option>
+            <option value="3m" selected="selected">3 Months (90 Days)</option>
+            <option value="6m">6 Months (180 Days)</option>
+            <option value="1y">1 Year (365 Days)</option>
+          </select>
+          <button type="button" class="btn-blue" onclick="createLicense()">Create License</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Incoming User HWIDs &amp; Active Licenses</h2>
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Search by Email, Username, HWID, or 6-digit OTP..." oninput="renderAll()" />
+          <select id="statusFilter" style="width:160px;" onchange="renderAll()">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="blocked">Blocked / Expired</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order / User</th>
+                <th>HWID / Account Type</th>
+                <th>Plan / OTP</th>
+                <th>Status</th>
+                <th>Expiry</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>Edit User &amp; Password</h3>
+      <input type="hidden" id="editId" />
+      <div class="field"><label>Username</label><input type="text" id="editUsername" /></div>
+      <div class="field"><label>Email / Login ID</label><input type="text" id="editEmail" /></div>
+      <div class="field"><label>New Password (leave blank to keep current)</label><input type="password" id="editPassword" placeholder="Enter new password" /></div>
+      <div class="field">
+        <label>Plan Duration</label>
+        <select id="editPlan">
+          <option value="3h">3-Hour Rent</option>
+          <option value="1d">1 Day</option>
+          <option value="3m">3 Months</option>
+          <option value="6m">6 Months</option>
+          <option value="1y">1 Year</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-slate" onclick="closeEdit()">Cancel</button>
+        <button type="button" class="btn-green" onclick="saveEdit()">Save &amp; Activate</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="receiptModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>Order Details</h3>
+      <div id="receiptText" class="receipt-box"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="btn-blue" onclick="copyReceipt()">Copy Receipt</button>
+        <button type="button" class="btn-slate" onclick="closeReceipt()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+  //<![CDATA[
+    const STORAGE_KEY = "emz_license_records_v1";
+    const ADMIN_USER = "EMZ";
+    const ADMIN_PASS = "Pak@19988";
+    let records = loadRecords();
+
+    function loadRecords() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [
+        { id: "10023", username: "client1", email: "client1@gmail.com", password: "****", hwid: "BFEBFBFF000906EA-PC01", type: "customer", plan: "3m", otp: "482910", status: "active", createdAt: new Date().toISOString(), expiresAt: calcExpiry("3m") },
+        { id: "10024", username: "new_user", email: "tech@gmail.com", password: "****", hwid: "A91F32C0-WIN10-PRO", type: "technician", plan: "3h", otp: "", status: "pending", createdAt: new Date().toISOString(), expiresAt: "" }
+      ];
+    }
+
+    function saveRecords() { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+
+    function calcExpiry(plan) {
+      const d = new Date();
+      if (plan === "3h") d.setHours(d.getHours() + 3);
+      else if (plan === "1d") d.setDate(d.getDate() + 1);
+      else if (plan === "3m") d.setMonth(d.getMonth() + 3);
+      else if (plan === "6m") d.setMonth(d.getMonth() + 6);
+      else if (plan === "1y") d.setFullYear(d.getFullYear() + 1);
+      return d.toISOString();
+    }
+
+    function planLabel(plan) {
+      const map = { "3h": "3-Hour Rent", "1d": "1 Day", "3m": "3 Months (90 Days)", "6m": "6 Months", "1y": "1 Year" };
+      return map[plan] || plan;
+    }
+
+    function handleLogin() {
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("appView").classList.remove("hidden");
+        renderAll();
+      } else {
+        alert("Invalid username or password.");
+      }
+    }
+
+    function handleLogout() {
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("loginPass").value = "";
+    }
+
+    function createLicense() {
+      const email = document.getElementById("newEmail").value.trim();
+      const password = document.getElementById("newPass").value;
+      const type = document.getElementById("newType").value;
+      const plan = document.getElementById("newPlan").value;
+      if (!email || password.length < 4) { alert("Enter a valid email/ID and password (min 4 chars)."); return; }
+      const id = String(10025 + records.length);
+      const otp = (plan === "3h") ? String(Math.floor(100000 + Math.random() * 900000)) : "";
+      records.unshift({
+        id, username: email.split("@")[0], email, password,
+        hwid: "WAITING-FOR-PC-LOGIN", type, plan, otp, status: "active",
+        createdAt: new Date().toISOString(), expiresAt: calcExpiry(plan)
+      });
+      saveRecords();
+      document.getElementById("newEmail").value = "";
+      document.getElementById("newPass").value = "";
+      renderAll();
+      showReceipt(id);
+    }
+
+    function genOtp(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      r.otp = String(Math.floor(100000 + Math.random() * 900000));
+      r.plan = "3h"; r.status = "active"; r.expiresAt = calcExpiry("3h");
+      saveRecords(); renderAll(); showReceipt(id);
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      alert("Copied: " + txt);
+    }
+
+    function resetPcLock(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      r.hwid = "RESET-READY-FOR-NEW-PC";
+      saveRecords(); renderAll();
+    }
+
+    function toggleBlock(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      r.status = (r.status === "blocked") ? "active" : "blocked";
+      saveRecords(); renderAll();
+    }
+
+    function deleteRow(id) {
+      if (!confirm("Delete license #" + id + "?")) return;
+      records = records.filter(x => x.id !== id);
+      saveRecords(); renderAll();
+    }
+
+    function openEdit(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("editId").value = r.id;
+      document.getElementById("editUsername").value = r.username;
+      document.getElementById("editEmail").value = r.email;
+      document.getElementById("editPassword").value = "";
+      document.getElementById("editPlan").value = r.plan;
+      document.getElementById("editModal").classList.remove("hidden");
+    }
+
+    function closeEdit() { document.getElementById("editModal").classList.add("hidden"); }
+
+    function saveEdit() {
+      const id = document.getElementById("editId").value;
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      r.username = document.getElementById("editUsername").value.trim() || r.username;
+      r.email = document.getElementById("editEmail").value.trim() || r.email;
+      const np = document.getElementById("editPassword").value;
+      if (np) r.password = np;
+      r.plan = document.getElementById("editPlan").value;
+      r.status = "active"; r.expiresAt = calcExpiry(r.plan);
+      saveRecords(); closeEdit(); renderAll(); showReceipt(id);
+    }
+
+    function showReceipt(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      const txt = [
+        "ORDER ID: #" + r.id, "SERVER: Success", "EMAIL: " + r.email,
+        "USERNAME: " + r.username, "PLAN: " + planLabel(r.plan),
+        "OTP: " + (r.otp || "N/A"), "HWID: " + r.hwid,
+        "EXPIRY DATE: " + (r.expiresAt ? new Date(r.expiresAt).toISOString().replace("T", " ").slice(0, 19) + " UTC" : "Pending"),
+        "STATUS: " + r.status.toUpperCase()
+      ].join("\n");
+      document.getElementById("receiptText").textContent = txt;
+      document.getElementById("receiptModal").classList.remove("hidden");
+    }
+
+    function closeReceipt() { document.getElementById("receiptModal").classList.add("hidden"); }
+    function copyReceipt() { copyText(document.getElementById("receiptText").textContent); }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function renderAll() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sf = document.getElementById("statusFilter").value;
+      document.getElementById("statTotal").textContent = records.length;
+      document.getElementById("statActive").textContent = records.filter(x => x.status === "active").length;
+      document.getElementById("statPending").textContent = records.filter(x => x.status === "pending").length;
+      document.getElementById("statBlocked").textContent = records.filter(x => x.status === "blocked" || x.status === "expired").length;
+
+      const filtered = records.filter(r => {
+        const matchQ = !q || r.email.toLowerCase().includes(q) || r.username.toLowerCase().includes(q) || r.hwid.toLowerCase().includes(q) || (r.otp && r.otp.includes(q));
+        const matchS = sf === "all" || r.status === sf || (sf === "blocked" && r.status === "expired");
+        return matchQ && matchS;
+      });
+
+      const tbody = document.getElementById("tableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:#94a3b8;">No matching licenses found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => (
+        '<tr>' +
+          '<td><div><strong>#' + esc(r.id) + ' &middot; ' + esc(r.username) + '</strong></div><div class="mono">' + esc(r.email) + '</div></td>' +
+          '<td><div class="mono">' + esc(r.hwid) + '</div><div style="font-size:11px; color:#94a3b8;">' + (r.type === "customer" ? "Customer (2h PC lock)" : "Technician (1 active PC)") + '</div></td>' +
+          '<td><div>' + esc(planLabel(r.plan)) + '</div>' + (r.otp ? '<div class="mono" style="color:#4ade80;">OTP: ' + esc(r.otp) + '</div>' : '') + '</td>' +
+          '<td><span class="badge b-' + esc(r.status) + '">' + esc(r.status) + '</span></td>' +
+          '<td class="mono">' + (r.expiresAt ? new Date(r.expiresAt).toLocaleString() : "-") + '</td>' +
+          '<td><div class="actions">' +
+            '<button type="button" class="btn-green btn-sm" onclick="genOtp(\'' + r.id + '\')">Generate 6-Digit OTP</button>' +
+            '<button type="button" class="btn-slate btn-sm" onclick="copyText(\'' + esc(r.otp || r.hwid) + '\')">Copy</button>' +
+            '<button type="button" class="btn-blue btn-sm" onclick="openEdit(\'' + r.id + '\')">Edit / Renew</button>' +
+            '<button type="button" class="btn-slate btn-sm" onclick="resetPcLock(\'' + r.id + '\')">Reset PC Lock</button>' +
+            '<button type="button" class="btn-amber btn-sm" onclick="toggleBlock(\'' + r.id + '\')">' + (r.status === "blocked" ? "Unblock" : "Block") + '</button>' +
+            '<button type="button" class="btn-red btn-sm" onclick="deleteRow(\'' + r.id + '\')">Delete</button>' +
+            '<button type="button" class="btn-slate btn-sm" onclick="showReceipt(\'' + r.id + '\')">Receipt</button>' +
+          '</div></td>' +
+        '</tr>'
+      )).join("");
+    }
+  //]]>
+  </script>
+</body>
+</html>
